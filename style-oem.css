@@ -1,0 +1,200 @@
+/* --- Configuración General y Fondo de Neón --- */
+body {
+    background-color: #0d0e12;
+    background-image: 
+        linear-gradient(rgba(18, 24, 38, 0.95), rgba(10, 11, 15, 0.98)),
+        radial-gradient(circle at 20% 30%, rgba(0, 242, 254, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 127, 0.15) 0%, transparent 40%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 20px 20px, 20px 20px;
+    color: #e0e6ed;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 30px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Títulos --- */
+h2 {
+    color: #00f2fe;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.6), 0 0 20px rgba(0, 242, 254, 0.3);
+    margin-bottom: 25px;
+    font-size: 2rem;
+    text-align: center;
+}
+
+h3 {
+    color: #ff007f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+    text-align: center;
+}
+
+/* --- Contenedor de Controles --- */
+.contenedor {
+    background: rgba(20, 24, 33, 0.85);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(0, 242, 254, 0.05);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    max-width: 900px;
+    width: 100%;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+/* --- Input del Título --- */
+#titulo {
+    background: #090b11;
+    border: 2px solid #3a4454;
+    border-radius: 6px;
+    color: #ffffff;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+#titulo:focus {
+    outline: none;
+    border-color: #00f2fe;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+/* --- Botones --- */
+button {
+    background: linear-gradient(135deg, #1f293d, #111622);
+    border: 1px solid #ff007f;
+    border-radius: 6px;
+    color: #ff007f;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 11px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button:hover {
+    background: #ff007f;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
+    transform: translateY(-2px);
+}
+
+button a {
+    color: inherit;
+    text-decoration: none;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Botones con colores de acento específicos para balancear la interfaz */
+button[onclick="generarPDF()"] {
+    border-color: #00f2fe;
+    color: #00f2fe;
+}
+button[onclick="generarPDF()"]:hover {
+    background: #00f2fe;
+    color: #0a0b0f;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+}
+
+button[onclick="cargarLibro()"] {
+    border-color: #9d4edd;
+    color: #9d4edd;
+}
+button[onclick="cargarLibro()"]:hover {
+    background: #9d4edd;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.6);
+}
+
+/* --- Forzar que el Contenedor de CKEditor sea GRANDE y Estilizado --- */
+.cke_chrome {
+    border: 1px solid rgba(0, 242, 254, 0.4) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(0, 242, 254, 0.1) !important;
+    overflow: hidden;
+    max-width: 950px;
+    width: 100% !important;
+    margin-bottom: 30px;
+}
+
+/* --- Vista de Libro / Slider del Cuaderno --- */
+#seccion-libro {
+    background: rgba(15, 18, 26, 0.95);
+    border-radius: 16px;
+    border: 1px solid rgba(157, 78, 221, 0.4);
+    padding: 30px 20px;
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.15);
+    box-sizing: border-box;
+}
+
+.swiper {
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 320px; /* Tamaño ideal vertical tipo papel bond en miniatura */
+    min-height: 450px;
+}
+
+/* La Hoja Física simulada dentro del entorno neón */
+.hoja-libro {
+    background: #ffffff;
+    color: #1c2025;
+    padding: 30px 25px;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    height: 100%;
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-left: 8px solid #ff007f; /* Detalle gótico encuadernado */
+}
+
+.hoja-libro h1 {
+    font-size: 20px;
+    margin-top: 0;
+    color: #111;
+    border-bottom: 2px solid #ff007f;
+    padding-bottom: 5px;
+}
+
+.contenido-hoja {
+    font-size: 14px;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* Flechas del Swiper personalizadas */
+.swiper-button-next, .swiper-button-prev {
+    color: #00f2fe !important;
+    filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.8));
+}
+.swiper-pagination-bullet-active {
+    background: #ff007f !important;
+    box-shadow: 0 0 8px #ff007f;
+}

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaderno Digital 1-1 DS</title>
+    <link rel="stylesheet" href="style-oem.css">
+    <script src="https://cdn.ckeditor.com/4.22.1/full/ckeditor.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    
+    <h2>Cuaderno Digital Sección 1-1 DS</h2>
+
+    <div class="contenedor">
+        <input type="text" id="titulo" placeholder="Título de la hoja">
+        <button onclick="guardarNota()">Guardar</button>
+        <button onclick="cargarNota()">Cargar</button>
+        <button onclick="generarPDF()">Descargar PDF</button>
+        <button onclick="cargarLibro()">Ver Libro Digital</button>
+        <button><a href="../cuestionario/index2.html">Cuestionario</a></button>
+    </div>
+
+    <textarea id="editor"></textarea>
+
+    <div id="seccion-libro" style="display: none; width: 100%; max-width: 800px; margin-top: 50px;">
+        <h3>Vista de Cuaderno</h3>
+        <div class="swiper">
+            <div class="swiper-wrapper" id="contenedor-slides"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-pagination"></div>
+        </div> 
+        <button onclick="cerrarLibro()" style="margin-top: 20px; background-color: #e74c3c; box-shadow: 0 3px 0 #c0392b;">Cerrar Cuaderno</button>
+    </div>
+
+    <script>
+        CKEDITOR.replace('editor', {
+            height: 280,
+
+            contentsCss: [
+                'body { color: #004085; font-family: sans-serif; font-size: 16px; }', 
+                '.respuesta { color: #d91414; font-weight: bold; border-left: 2px solid #d91414; padding-left: 5px; }'
+            ],
+
+            stylesSet: [
+                { name: 'Respuesta (Rojo)', element: 'div', attributes: { 'class': 'respuesta' } }
+            ]
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script-oem .js"></script>
+
+
+
+
+    
+
+</body>
+</html>
